@@ -19,8 +19,8 @@ ShellRoot {
                 left: true
                 right: true
             }
-            implicitHeight: 36
-            exclusiveZone: implicitHeight
+            implicitHeight: Theme.barSurfaceH
+            exclusiveZone: Theme.barZoneH   // chỉ reserved 36px; phần còn lại là surface trong suốt để pill căn giữa khoảng trống
             exclusionMode: ExclusionMode.Auto
             color: "transparent"
 
@@ -35,7 +35,7 @@ ShellRoot {
                     verticalCenter: parent.verticalCenter
                     leftMargin: Theme.marginX
                 }
-                screenName: modelData.name
+                screen: modelData
             }
         }
     }

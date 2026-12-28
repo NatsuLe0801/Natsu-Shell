@@ -27,6 +27,11 @@ QtObject {
     readonly property int    fontPopupTitle: 16
     readonly property int    fontBody:       13
 
+    // ---- Geometry bar ----
+    readonly property int barZoneH:    36   // chiều cao vùng reserved (exclusiveZone)
+    readonly property int barSurfaceH: 58   // chiều cao surface bar = 36 + gaps_in(20) + border(2) hiện tại;
+                                            // pill căn giữa trong khoảng trống này. Đổi gaps_in thì phải đổi số này.
+
     // ---- Spacing & radius (ROADMAP 2.3) — mọi giá trị là logical px ----
     readonly property int pillH:       26
     readonly property int padX:        15
