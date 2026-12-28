@@ -3,7 +3,6 @@
 //@ pragma UseQApplication
 import QtQuick
 import Quickshell
-import qs
 import qs.modules.bar
 
 ShellRoot {
@@ -24,17 +23,8 @@ ShellRoot {
             exclusionMode: ExclusionMode.Auto
             color: "transparent"
 
-            // Tạm host clock giữa màn hình; Bar.qml đầy đủ sẽ ở bước sau
-            Clock {
-                anchors.centerIn: parent
-            }
-
-            Workspaces {
-                anchors {
-                    left: parent.left
-                    verticalCenter: parent.verticalCenter
-                    leftMargin: Theme.marginX
-                }
+            Bar {
+                anchors.fill: parent
                 screen: modelData
             }
         }
