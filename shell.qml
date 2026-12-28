@@ -1,8 +1,9 @@
 // Natsu Shell — entry point duy nhất.
-// Phase 0: khung bar trong suốt, chưa có widget (widget thêm từ Phase 1).
+// Một PanelWindow trong suốt mỗi màn hình; widget được host trực tiếp ở đây.
 //@ pragma UseQApplication
 import QtQuick
 import Quickshell
+import qs
 import qs.modules.bar
 
 ShellRoot {
@@ -26,6 +27,15 @@ ShellRoot {
             // Tạm host clock giữa màn hình; Bar.qml đầy đủ sẽ ở bước sau
             Clock {
                 anchors.centerIn: parent
+            }
+
+            Workspaces {
+                anchors {
+                    left: parent.left
+                    verticalCenter: parent.verticalCenter
+                    leftMargin: Theme.marginX
+                }
+                screenName: modelData.name
             }
         }
     }
