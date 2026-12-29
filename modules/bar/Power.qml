@@ -117,7 +117,6 @@ Item {
                     ]
 
                     delegate: Rectangle {
-                        id: btn
                         required property var modelData
 
                         width: root.btnSz

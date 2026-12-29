@@ -266,7 +266,6 @@ done`]
                 model: root.results
 
                 delegate: Rectangle {
-                    id: row
                     required property var modelData
                     required property int index
 
