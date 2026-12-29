@@ -6,7 +6,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # --- Packages cần có cho shell ---
-PACKAGES=(quickshell ttf-jetbrains-mono-nerd fish fastfetch)
+PACKAGES=(quickshell ttf-jetbrains-mono-nerd ttf-firacode-nerd fish fastfetch)
 missing=()
 for pkg in "${PACKAGES[@]}"; do
     pacman -Qq "$pkg" &>/dev/null || missing+=("$pkg")
