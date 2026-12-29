@@ -1,6 +1,5 @@
-// Bar.qml — layout bar: Workspaces bên trái, Clock giữa, Power cuối bên phải (ROADMAP 1.5 + P4 kéo sớm).
-// Margin trái/phải theo waybar (marginX); căn giữa dọc do surface PanelWindow lo.
-// Module sau (Mpris/Tray/...) sẽ thêm vào hàng trái theo thứ tự waybar.
+pragma ComponentBehavior: Bound
+// Layout bar: Workspaces trái, Clock giữa, Power phải.
 import QtQuick
 import qs
 

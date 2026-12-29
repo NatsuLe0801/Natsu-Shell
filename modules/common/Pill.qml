@@ -1,4 +1,5 @@
-// Viên pill Half-Moon: nền bg, bo đầy đủ, padding ngang padX. Linh kiện của mọi module bar.
+pragma ComponentBehavior: Bound
+// Viên pill Half-Moon — linh kiện nền mọi module bar.
 import QtQuick
 import Quickshell
 import qs

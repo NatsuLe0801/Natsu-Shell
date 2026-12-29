@@ -1,7 +1,6 @@
-// Clock pill — HH:mm:ss 24h (giống format waybar cũ), accent lime.
-// Nguồn giờ: SystemClock type của quickshell (C++, event-driven) — không QML Timer.
-// Defaults đã là enabled=true, precision=Seconds nên chỉ cần instantiate.
-// Wrapper Item vì SystemClock không phải QQuickItem -> không vào được content của Pill.
+pragma ComponentBehavior: Bound
+// Clock pill — HH:mm:ss, accent lime.
+// Item wrapper vì SystemClock không phải QQuickItem.
 import QtQuick
 import Quickshell
 import qs
