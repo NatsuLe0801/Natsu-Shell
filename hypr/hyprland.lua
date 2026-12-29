@@ -291,6 +291,8 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
+-- Launcher Natsu-Shell: Super+Space mở/đóng thanh tìm kiếm app (IPC sang quickshell)
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("quickshell ipc -c natsu-shell call launcher toggle"))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
@@ -387,3 +389,7 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+-- Glass cho launcher Natsu-Shell: blur per-pixel do quickshell gửi region
+-- (ext-background-effect, BackgroundEffect.blurRegion trong Launcher.qml) —
+-- Hyprland ưu tiên region của client nên không cần layer_rule blur cho layer này.

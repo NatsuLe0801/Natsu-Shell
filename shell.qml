@@ -4,6 +4,7 @@
 import QtQuick
 import Quickshell
 import qs.modules.bar
+import qs.modules.launcher
 
 ShellRoot {
     Variants {
@@ -29,4 +30,7 @@ ShellRoot {
             }
         }
     }
+
+    // Launcher overlay (Super+Space) — một instance, tự chọn màn theo focus
+    Launcher {}
 }
