@@ -57,10 +57,16 @@ PanelWindow {
         query = ""
         input.text = ""
         refresh()
+        rescan()
         open = true
         // fade-in tại vị trí cuối; không slide vì Behavior on y anim cả bước đặt vị trí đầu
         box.opacity = 0
         openTimer.start()
+    }
+    // .desktop cài sau lúc khởi động shell phải được thấy: quét lại mỗi lần mở
+    function rescan() {
+        if (appProc.running) return
+        appProc.running = true
     }
     function closeIt() { open = false }
     function baseY() { return Math.round((root.height - box.height) / 2) }
