@@ -60,6 +60,13 @@ For multi-step tasks, state a brief plan:
 
 Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
 
+## 5. Git Commits
+
+**No AI attribution in commit messages.**
+
+- Don't add `Co-Authored-By: Claude` (or any similar attribution line) to commit messages — user's rule, 2026-12-29.
+- Keep the message body factual and concise, matching existing history style ("Add ...", imperative mood).
+
 ---
 
 **These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
