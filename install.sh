@@ -62,6 +62,7 @@ deploy_link() {  # $1: đường dẫn trong repo, $2: đích trong ~/.config
 deploy_link "hypr/hyprland.lua" "$HOME/.config/hypr/hyprland.lua"
 deploy_link "foot/foot.ini"     "$HOME/.config/foot/foot.ini"
 deploy_link "fish/config.fish"  "$HOME/.config/fish/config.fish"
+deploy_link "fish/functions"    "$HOME/.config/fish/functions"
 deploy_link "fastfetch"         "$HOME/.config/fastfetch"
 
 # --- Bộ gõ tiếng Việt Ngó Sen (tùy chọn) ---
