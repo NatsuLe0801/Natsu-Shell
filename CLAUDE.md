@@ -60,7 +60,12 @@ For multi-step tasks, state a brief plan:
 
 Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
 
-## 5. Git Commits
+## 5. UI Language
+
+- UI copy (labels, menus, tooltips, empty states) prefers **English**.
+- Conversation with the user stays Vietnamese.
+
+## 6. Git Commits
 
 **No AI attribution in commit messages.**
 
