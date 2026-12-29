@@ -1,8 +1,5 @@
-// Launcher overlay — Super+Space: thanh tìm kiếm app style macOS Spotlight.
-// Glass: nền Theme.bg trong mờ (alpha) + blur Hyprland phía sau; box giữa màn.
-// Data: Process liệt kê .desktop (TSV) một lúc khởi động; icon qua Quickshell.iconPath.
-// IPC: quickshell ipc -c natsu-shell call launcher toggle|open|close (target "launcher").
-// Screen: mở trên monitor đang focused (Hyprland.monitorFor().focused), fallback màn đầu tiên.
+pragma ComponentBehavior: Bound
+// Launcher overlay (Super+Space): thanh tìm kiếm app, glass blur sau box.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -17,29 +14,28 @@ PanelWindow {
     property bool open: false
     property string query: ""
     property int selected: 0
-    property var apps: []       // {name, generic, icon, exec, key} — key = đường dẫn .desktop
+    property var apps: []       // {name, generic, icon, exec, key}
     property var results: []
     property var targetScreen: null
-    // usage[key] = {count, last(epoch)} — mở qua launcher thì app nổi đầu danh sách rỗng-query
-    property var usage: ({})
+    property var usage: ({})    // usage[key] = {count, last(epoch)}
     readonly property string usagePath: Quickshell.env("HOME") + "/.local/share/natsu-shell/launcher-usage.tsv"
 
-    // ---- geometry/style (macOS Spotlight) ----
+    // geometry/style (macOS Spotlight)
     readonly property string uiFont: "Adwaita Sans"
     readonly property int boxW: 700
     readonly property int rowH: 48
     readonly property int rowGap: 2
     readonly property int searchH: 64
     readonly property int maxRows: 8
-    readonly property color glass: Qt.rgba(Theme.bg.r, Theme.bg.g, Theme.bg.b, 0.78)   // cùng alpha với foot.ini
-    readonly property color accentSel: "#0A84FF"   // blue macOS cho dòng selected (cyan #59C2FF hơi "tech")
+    readonly property color glass: Qt.rgba(Theme.bg.r, Theme.bg.g, Theme.bg.b, Theme.glassAlpha)
+    readonly property color accentSel: "#0A84FF"   // blue macOS cho dòng selected
     readonly property int iconSz: 32
+    readonly property real borderAlpha: 0.10
 
     Component.onCompleted: {
         if (Quickshell.screens.length > 0) targetScreen = Quickshell.screens[0]
     }
 
-    // ---- IPC ----
     IpcHandler {
         target: "launcher"
         function toggle() { root.open ? root.closeIt() : root.openIt() }
@@ -47,7 +43,6 @@ PanelWindow {
         function close() { root.closeIt() }
     }
 
-    // ---- logic ----
     function pickScreen() {
         for (const s of Quickshell.screens) {
             const m = Hyprland.monitorFor(s)
@@ -64,8 +59,7 @@ PanelWindow {
         input.text = ""
         refresh()
         open = true
-        // fade-in ngay tại vị trí cuối (giữa màn). Không slide: Behavior on y từng anim
-        // cả bước đặt vị trí đầu => hướng trượt tùy theo box.height giữa các lần mở.
+        // fade-in tại vị trí cuối; không slide vì Behavior on y anim cả bước đặt vị trí đầu
         box.opacity = 0
         openTimer.start()
     }
@@ -90,7 +84,7 @@ PanelWindow {
                 a.name.toLowerCase().includes(q) || a.generic.toLowerCase().includes(q))
         }
         list = list.slice().sort((a, b) => {
-            // danh sách rỗng-query: app đã mở nổi đầu theo thời gian gần nhất (count phụ khi trùng)
+            // empty-query: app đã mở nổi đầu theo thời gian gần nhất (count phụ khi trùng)
             if (q.length === 0) {
                 const ua = usage[a.key]
                 const ub = usage[b.key]
@@ -131,7 +125,6 @@ PanelWindow {
         if (selected >= 0 && selected < results.length) launch(results[selected])
     }
 
-    // ---- data source: liệt kê .desktop một lần ----
     Process {
         id: appProc
         command: ["sh", "-c", `
@@ -154,7 +147,6 @@ done`]
         }
     }
 
-    // ---- usage: đọc file lúc khởi động, nối dòng lúc launch ----
     Process {
         id: usageRead
         command: ["cat", root.usagePath]
@@ -192,7 +184,6 @@ done`]
         usageAppend.running = true
     }
 
-    // ---- surface ----
     screen: targetScreen
     visible: open
     anchors { top: true; left: true; right: true; bottom: true }
@@ -201,14 +192,10 @@ done`]
     aboveWindows: true
     focusable: true
     color: "transparent"
-    // namespace riêng cho layer surface (bar chung namespace "quickshell")
     WlrLayershell.namespace: "natsu-launcher"
-    // Blur per-pixel CHỈ sau box (ext-background-effect, Hyprland >= 0.56):
-    // Region theo item `box` (mapToScene, surface-local), tự cập nhật khi box slide/đổi kích thước.
-    // Khi region đã set, Hyprland bỏ qua layer_rule blur — glass = đúng vùng box.
+    // blur per-pixel CHỈ sau box: region theo item box, tự cập nhật khi box slide/đổi cỡ
     BackgroundEffect.blurRegion: Region { item: box; radius: 20 }
 
-    // click ra ngoài box -> đóng
     MouseArea {
         anchors.fill: parent
         onClicked: root.closeIt()
@@ -224,13 +211,12 @@ done`]
         color: root.glass
         opacity: 1
         border.width: 1
-        border.color: Qt.rgba(1, 1, 1, 0.10)   // viền sáng nhẹ kiểu macOS
+        border.color: Qt.rgba(1, 1, 1, root.borderAlpha)
         Behavior on opacity { PropertyAnimation { duration: Theme.durStandard; easing.type: Easing.OutCubic } }
 
-        // nuốt click trong box (tránh đóng khi click vùng padding)
+        // nuốt click trong box, không cho đóng khi click vùng padding
         MouseArea { anchors.fill: parent; onClicked: {} }
 
-        // ---- hàng tìm kiếm ----
         Row {
             id: searchRow
             width: parent.width - 40
@@ -238,7 +224,8 @@ done`]
             spacing: 14
 
             Text {
-                text: String.fromCharCode(0xf002)   // nf-fa-search cua Nerd Font; fromCharCode tranh ky tu PUA trong file
+                // nf-fa-search; fromCharCode tránh ký tự PUA trong file
+                text: String.fromCharCode(0xf002)
                 color: Theme.gray
                 font.family: Theme.fontFamily
                 font.pixelSize: 22
@@ -269,7 +256,6 @@ done`]
             }
         }
 
-        // ---- danh sách kết quả ----
         Column {
             id: resultList
             width: parent.width - 24
@@ -280,7 +266,10 @@ done`]
                 model: root.results
 
                 delegate: Rectangle {
-                    // không khai required modelData: Qt 6.12 sẽ không inject context `index` nữa (đã probe)
+                    id: row
+                    required property var modelData
+                    required property int index
+
                     width: resultList.width
                     height: root.rowH
                     radius: 12
@@ -308,7 +297,7 @@ done`]
                         Text {
                             Layout.fillWidth: true
                             text: modelData.name
-                            color: index === root.selected ? Theme.bg : Theme.fg   // chữ tối trên accent (gu Half Moon)
+                            color: index === root.selected ? Theme.bg : Theme.fg
                             font.family: root.uiFont
                             font.pixelSize: 15
                             elide: Text.ElideRight
@@ -325,7 +314,6 @@ done`]
                 }
             }
 
-            // không có kết quả
             Text {
                 visible: root.query.length > 0 && root.results.length === 0
                 width: parent.width
