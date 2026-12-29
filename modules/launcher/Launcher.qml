@@ -28,7 +28,6 @@ PanelWindow {
     readonly property int searchH: 64
     readonly property int maxRows: 8
     readonly property color glass: Qt.rgba(Theme.bg.r, Theme.bg.g, Theme.bg.b, Theme.glassAlpha)
-    readonly property color accentSel: "#0A84FF"   // blue macOS cho dòng selected
     readonly property int iconSz: 32
     readonly property real borderAlpha: 0.10
 
@@ -272,7 +271,10 @@ done`]
                     width: resultList.width
                     height: root.rowH
                     radius: 12
-                    color: index === root.selected ? root.accentSel : "transparent"
+                    // dòng selected = chip glass (trắng trong mờ + viền sáng) trên nền đã blur của box
+                    color: index === root.selected ? Qt.rgba(1, 1, 1, 0.12) : "transparent"
+                    border.width: 1
+                    border.color: index === root.selected ? Qt.rgba(1, 1, 1, 0.16) : "transparent"
                     Behavior on color { PropertyAnimation { duration: Theme.durMicro } }
 
                     RowLayout {
@@ -296,7 +298,7 @@ done`]
                         Text {
                             Layout.fillWidth: true
                             text: modelData.name
-                            color: index === root.selected ? Theme.bg : Theme.fg
+                            color: Theme.fg
                             font.family: root.uiFont
                             font.pixelSize: 15
                             elide: Text.ElideRight
