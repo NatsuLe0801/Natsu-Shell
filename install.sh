@@ -6,7 +6,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # --- Packages cần có cho shell ---
-PACKAGES=(quickshell ttf-jetbrains-mono-nerd)
+PACKAGES=(quickshell ttf-jetbrains-mono-nerd fish fastfetch)
 missing=()
 for pkg in "${PACKAGES[@]}"; do
     pacman -Qq "$pkg" &>/dev/null || missing+=("$pkg")
@@ -61,6 +61,7 @@ deploy_link() {  # $1: đường dẫn trong repo, $2: đích trong ~/.config
 }
 deploy_link "hypr/hyprland.lua" "$HOME/.config/hypr/hyprland.lua"
 deploy_link "foot/foot.ini"     "$HOME/.config/foot/foot.ini"
+deploy_link "fish/config.fish"  "$HOME/.config/fish/config.fish"
 
 # --- Bộ gõ tiếng Việt Ngó Sen (tùy chọn) ---
 if read -r -p "Cài bộ gõ tiếng Việt Ngó Sen (fcitx5 + fcitx5-ngosen)? [y/N] " ans && [[ "$ans" =~ ^[Yy]$ ]]; then
