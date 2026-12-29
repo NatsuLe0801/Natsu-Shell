@@ -1,6 +1,6 @@
-// Natsu Shell — entry point duy nhất.
-// Một PanelWindow trong suốt mỗi màn hình; widget được host trực tiếp ở đây.
 //@ pragma UseQApplication
+pragma ComponentBehavior: Bound
+// Entry point: PanelWindow bar trong suốt mỗi màn hình + Launcher overlay.
 import QtQuick
 import Quickshell
 import qs.modules.bar
@@ -12,7 +12,7 @@ ShellRoot {
 
         delegate: PanelWindow {
             // quickshell 0.3.x: delegate phải tự khai báo property này
-            property var modelData
+            required property var modelData
             screen: modelData
             anchors {
                 top: true
@@ -20,7 +20,7 @@ ShellRoot {
                 right: true
             }
             implicitHeight: Theme.barSurfaceH
-            exclusiveZone: Theme.barZoneH   // chỉ reserved 36px; phần còn lại là surface trong suốt để pill căn giữa khoảng trống
+            exclusiveZone: Theme.barZoneH   // reserved 36px; phần còn lại trong suốt để pill căn giữa
             exclusionMode: ExclusionMode.Auto
             color: "transparent"
 
@@ -31,6 +31,5 @@ ShellRoot {
         }
     }
 
-    // Launcher overlay (Super+Space) — một instance, tự chọn màn theo focus
     Launcher {}
 }
